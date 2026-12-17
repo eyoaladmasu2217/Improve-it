@@ -61,7 +61,7 @@ export function Navbar() {
           </nav>
 
           <div className="hidden items-center gap-5 md:flex">
-            <Link to="/audit" className="text-[14px] text-[#5C5856] hover:text-[#1C1917] transition-colors">
+            <Link to={result ? '/audit' : '/#how-it-works'} className="text-[14px] text-[#5C5856] hover:text-[#1C1917] transition-colors">
               {result ? 'Retake audit' : 'See how it works'}
             </Link>
             <ButtonLink to={ctaTo} size="md" variant="primary">
