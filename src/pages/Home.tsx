@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Container } from '../components/ui/Container';
 import { ButtonLink } from '../components/ui/Button';
 import { LogoMark } from '../components/ui/Logo';
+import { Reveal } from '../components/ui/Reveal';
 import { useAudit } from '../context/AuditContext';
 
 const easeOut = [0.22, 1, 0.36, 1] as const;
@@ -176,19 +177,19 @@ export function Home() {
       <section className="py-20 md:py-28 bg-[#F7F6F3]" id="what-you-get">
         <Container>
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-20 items-start">
-            <div>
+            <Reveal>
               <p className="section-label mb-6">The real problem</p>
               <h2 className="display-title text-[42px] sm:text-[56px] md:text-[64px] max-w-[620px]">
                 You don&apos;t need more tips.
                 <span className="block text-[#6A6663]">You need the right mirror.</span>
               </h2>
-            </div>
-            <div className="lg:pt-14">
+            </Reveal>
+            <Reveal delay={0.1} className="lg:pt-14">
               <p className="body-large mb-6">
                 Most people work hard on the wrong things. They hit the gym but use photos that undersell them. They upgrade their wardrobe but ignore the bio that gets no replies. They chase confidence without knowing where it leaks.
               </p>
               <p className="body-large mb-8">
-                Improve-it gives you an honest, structured audit of how you show up â€” and a plan that tells you exactly what to do next, in the order that matters.
+                Improve-it gives you an honest, structured audit of how you show up â‚¬" and a plan that tells you exactly what to do next, in the order that matters.
               </p>
               <div className="space-y-4">
                 {[
@@ -202,7 +203,7 @@ export function Home() {
                   </div>
                 ))}
               </div>
-            </div>
+            </Reveal>
           </div>
         </Container>
       </section>
@@ -219,7 +220,7 @@ export function Home() {
               </h2>
             </div>
             <p className="max-w-[360px] text-[16px] leading-7 text-[#5C5856] md:pb-2">
-              From first impression to daily habits â€” Improve-it connects the dots so your effort actually compounds.
+              From first impression to daily habits - Improve-it connects the dots so your effort actually compounds.
             </p>
           </div>
 
@@ -237,7 +238,7 @@ export function Home() {
               {
                 kicker: 'Plan',
                 title: 'A plan built around you',
-                description: 'No generic advice. Get tailored actions across fitness, body composition, hair, style, hobbies, and growth â€” in the right order.',
+                description: 'No generic advice. Get tailored actions across fitness, body composition, hair, style, hobbies, and growth â‚¬" in the right order.',
                 points: ['Fat loss or muscle gain tracks', 'Hair & clothing style direction', 'Hobbies & personal growth moves'],
                 icon: LineChart,
                 tint: '#EEF2EF',
@@ -282,7 +283,7 @@ export function Home() {
       <section className="py-20 md:py-28 bg-[#F2EFEB] border-y border-[#E4E1DB]" id="how-it-works">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 items-start">
-            <div className="lg:sticky lg:top-28">
+            <Reveal className="lg:sticky lg:top-28">
               <p className="section-label mb-6">How it works</p>
               <h2 className="display-title text-[42px] sm:text-[56px] md:text-[64px] max-w-[520px]">
                 Honest in.
@@ -297,7 +298,7 @@ export function Home() {
                   <ArrowRight size={16} />
                 </ButtonLink>
               </div>
-            </div>
+            </Reveal>
 
             <div className="space-y-0 border-t border-[#D8D4CD]">
               {[
@@ -309,7 +310,7 @@ export function Home() {
                 {
                   num: '02',
                   title: 'See your blind spots',
-                  text: 'We flag the things that are quietly working against you â€” the photo mistakes, style gaps, fitness levers, and confidence blockers you might have normalized.',
+                  text: 'We flag the things that are quietly working against you â‚¬" the photo mistakes, style gaps, fitness levers, and confidence blockers you might have normalized.',
                 },
                 {
                   num: '03',
@@ -348,10 +349,10 @@ export function Home() {
 
           <div className="grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
             {[
-              { icon: Camera, title: 'Dating profile audit', text: 'Photo lineup, bio, prompts, and first-impression signals â€” with concrete fixes that make people stop scrolling.' },
+              { icon: Camera, title: 'Dating profile audit', text: 'Photo lineup, bio, prompts, and first-impression signals â‚¬" with concrete fixes that make people stop scrolling.' },
               { icon: Dumbbell, title: 'Fitness & body composition', text: 'A realistic plan for fat loss, muscle gain, or recomposition based on where you are now.' },
               { icon: Scissors, title: 'Hair & grooming', text: 'Haircut direction, grooming basics, and small details that frame your face and lift your confidence.' },
-              { icon: Shirt, title: 'Clothing & style', text: 'A clear style direction, fit fundamentals, and outfits that feel like you â€” just sharper.' },
+              { icon: Shirt, title: 'Clothing & style', text: 'A clear style direction, fit fundamentals, and outfits that feel like you â‚¬" just sharper.' },
               { icon: Heart, title: 'Hobbies & social life', text: 'Build a life with texture. Better hobbies make you more interesting and give you more to share.' },
               { icon: Sparkles, title: 'Personal growth', text: 'Communication, mindset, and confidence habits that carry into dating, work, and everyday life.' },
             ].map((area) => (
