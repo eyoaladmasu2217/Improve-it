@@ -14,7 +14,41 @@ interface AuditContextValue {
   updateLifestyle: (patch: Partial<AuditData['lifestyle']>) => void;
   completeAudit: () => void;
   resetAudit: () => void;
+  loadSampleAudit: () => void;
 }
+
+const sampleAuditData: AuditData = {
+  basics: {
+    name: 'Alex',
+    ageRange: '25-29',
+    goal: 'both',
+    focusAreas: ['Dating profile', 'Fitness', 'Clothing style', 'Personal growth'],
+  },
+  profile: {
+    datingApps: ['Hinge', 'Tinder'],
+    bio: 'I like travel and good food. Looking for someone fun.',
+    photoCount: '2-3',
+    photoConfidence: 2,
+    profileFrustration: 'Not getting many matches and conversations feel dry.',
+    hasPhotos: true,
+  },
+  appearance: {
+    bodyGoal: 'recomp',
+    fitnessLevel: 'starter',
+    styleVibe: 'unsure',
+    groomingRoutine: 'minimal',
+    hairSituation: 'want-change',
+    appearanceFrustration: 'I feel like my style is boring and I do not know what haircut suits me.',
+  },
+  lifestyle: {
+    socialConfidence: 'medium',
+    hobbies: ['Gym / fitness', 'Gaming'],
+    growthAreas: ['confidence', 'communication'],
+    weeklyHours: '4-6',
+    biggestBlocker: 'I overthink a lot and I am inconsistent when I do not see quick results.',
+  },
+  completedAt: new Date().toISOString(),
+};
 
 const AuditContext = createContext<AuditContextValue | null>(null);
 
@@ -50,6 +84,11 @@ export function AuditProvider({ children }: { children: React.ReactNode }) {
     setData(defaultAuditData);
   };
 
+  const loadSampleAudit = () => {
+    const sample = { ...sampleAuditData, completedAt: new Date().toISOString() };
+    setData(sample);
+  };
+
   const value: AuditContextValue = {
     data,
     result,
@@ -60,6 +99,7 @@ export function AuditProvider({ children }: { children: React.ReactNode }) {
     updateLifestyle,
     completeAudit,
     resetAudit,
+    loadSampleAudit,
   };
 
   return <AuditContext.Provider value={value}>{children}</AuditContext.Provider>;

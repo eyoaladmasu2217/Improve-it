@@ -1,7 +1,9 @@
 import { ArrowRight, CheckCircle2, Sparkles, Camera, Dumbbell, Shirt, Scissors, Heart, LineChart } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import { Container } from '../components/ui/Container';
 import { ButtonLink } from '../components/ui/Button';
+import { Button } from '../components/ui/Button';
 import { LogoMark } from '../components/ui/Logo';
 import { Reveal } from '../components/ui/Reveal';
 import { useAudit } from '../context/AuditContext';
@@ -96,8 +98,14 @@ function HeroVisual() {
 }
 
 export function Home() {
-  const { result } = useAudit();
+  const { result, loadSampleAudit } = useAudit();
+  const navigate = useNavigate();
   const primaryCta = result ? { to: '/dashboard', label: 'View your plan' } : { to: '/audit', label: 'Start your audit' };
+
+  const handleSamplePlan = () => {
+    loadSampleAudit();
+    navigate('/dashboard');
+  };
 
   return (
     <div>
@@ -415,9 +423,9 @@ export function Home() {
                 {primaryCta.label}
                 <ArrowRight size={16} />
               </ButtonLink>
-              <ButtonLink to="/dashboard" size="lg" variant="outline">
+              <Button onClick={handleSamplePlan} size="lg" variant="outline">
                 See a sample plan
-              </ButtonLink>
+              </Button>
             </div>
             <p className="mt-6 text-[13px] text-[#7A7673]">No account needed. Your data stays in your browser.</p>
           </div>

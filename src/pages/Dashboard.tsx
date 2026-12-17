@@ -118,7 +118,7 @@ function ModuleCard({ module }: { module: PlanModule }) {
 }
 
 export function Dashboard() {
-  const { data, result, resetAudit } = useAudit();
+  const { data, result, resetAudit, loadSampleAudit } = useAudit();
   const navigate = useNavigate();
 
   if (!result) {
@@ -139,9 +139,16 @@ export function Dashboard() {
                 Start your audit
                 <ArrowRight size={16} />
               </ButtonLink>
-              <ButtonLink to="/" size="lg" variant="outline">
-                Back to home
-              </ButtonLink>
+              <Button
+                size="lg"
+                variant="outline"
+                onClick={() => {
+                  loadSampleAudit();
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              >
+                View a sample plan
+              </Button>
             </div>
           </div>
 
