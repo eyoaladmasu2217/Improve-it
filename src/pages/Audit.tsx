@@ -248,7 +248,7 @@ export function Audit() {
                       {([
                         { value: 'dating', title: 'Better dating results', description: 'Improve matches, profile, and first impressions.' },
                         { value: 'confidence', title: 'More confidence', description: 'Feel sharper in how you look and show up.' },
-                        { value: 'both', title: 'Both', description: 'The full picture â€” inside and out.' },
+                        { value: 'both', title: 'Both', description: 'The full picture " inside and out.' },
                       ] as const).map((opt) => (
                         <OptionCard
                           key={opt.value}
@@ -541,7 +541,7 @@ export function Audit() {
                     {touched && !data.lifestyle.weeklyHours && <p className="mt-2 text-[13px] text-[#B96B5E]">Please select an option.</p>}
                   </Field>
 
-                  <Field label="What's the biggest thing holding you back right now?" hint="Be honest â€” this is just for you.">
+                  <Field label="What's the biggest thing holding you back right now?" hint="Be honest - this is just for you.">
                     <textarea
                       className="input-base"
                       placeholder="e.g. I overthink everything, I don't know where to start, I'm inconsistent..."
@@ -550,7 +550,8 @@ export function Audit() {
                     />
                   </Field>
                 </div>
-              )}              {/* STEP: REVIEW */}
+              )}
+              {/* STEP: REVIEW */}
               {step.id === 'review' && (
                 <div className="space-y-8">
                   <div className="grid gap-5 md:grid-cols-2">

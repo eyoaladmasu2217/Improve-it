@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# local scripts
+scrape_reddit.py
+reddit_self_improvement_data.json
