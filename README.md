@@ -1,32 +1,79 @@
-# React + TypeScript + Vite
+# Improve-it
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Improve-it is a holistic self-improvement web app that audits your dating profile and appearance, flags blind spots, and builds a tailored plan across fitness, fat loss/muscle gain, hairstyles, clothing style, hobbies, and personal growth.
 
-Currently, two official plugins are available:
+Built with a calm, editorial Duna-inspired visual direction and a step-by-step audit flow that turns honest answers into a practical plan.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What it does
 
-## React Compiler
+- **Landing experience** - A clear product story explaining the audit, blind spots, and tailored plan.
+- **Step-by-step audit** - A guided flow covering basics, dating profile, appearance/style, and lifestyle/growth.
+- **Blind spot report** - Highlights the highest-leverage issues holding you back.
+- **Tailored plan dashboard** - Personalized actions across:
+  - Dating profile
+  - Fitness & body composition (fat loss / muscle gain / recomposition)
+  - Hair & grooming
+  - Clothing & style
+  - Hobbies & personal growth
+- **Saved locally** - Audit answers and results are stored in your browser (no backend required).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the Oxlint configuration
+- React + TypeScript
+- Vite
+- Tailwind CSS (v4)
+- Framer Motion
+- React Router
+- Lucide icons
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Getting started
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+### Prerequisites
+
+- Node.js 18+ (recommended: latest LTS)
+- npm
+
+### Install
+
+```bash
+npm install
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### Run locally
+
+```bash
+npm run dev
+```
+
+Then open the local URL shown in the terminal (usually `http://localhost:5173`).
+
+### Build
+
+```bash
+npm run build
+```
+
+### Preview production build
+
+```bash
+npm run preview
+```
+
+## Project structure
+
+```text
+src/
+  components/
+    layout/      # Navbar, footer, app layout
+    ui/          # Reusable UI primitives (logo, buttons, reveal)
+  context/       # Audit state + persistence
+  lib/           # Scoring logic and localStorage helpers
+  pages/         # Home, Audit, Dashboard routes
+  types/         # Shared TypeScript types
+```
+
+## Notes
+
+- This is a frontend-only demo: recommendations are generated from your inputs using local scoring logic.
+- Your data stays in your browser's localStorage unless you reset it from the dashboard.
+- The product and UI are original work inspired by clean editorial SaaS design patterns.
