@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, Camera, User, Sparkles, Heart, ClipboardCheck } from 'lucide-react';
 import { Container } from '../components/ui/Container';
@@ -107,11 +107,22 @@ function toggleItem(list: string[], item: string): string[] {
   return list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
 }
 
+const STEP_KEY = 'improve-it-audit-step-v1';
+
 export function Audit() {
   const navigate = useNavigate();
   const { data, updateBasics, updateProfile, updateAppearance, updateLifestyle, completeAudit, result } = useAudit();
-  const [stepIndex, setStepIndex] = useState(0);
+  const [stepIndex, setStepIndex] = useState(() => {
+    if (typeof window === 'undefined') return 0;
+    const raw = window.localStorage.getItem(STEP_KEY);
+    const n = raw ? Number(raw) : 0;
+    return Number.isFinite(n) && n >= 0 && n < STEPS.length ? n : 0;
+  });
   const [touched, setTouched] = useState(false);
+
+  useEffect(() => {
+    window.localStorage.setItem(STEP_KEY, String(stepIndex));
+  }, [stepIndex]);
 
   const step = STEPS[stepIndex];
 
@@ -145,6 +156,7 @@ export function Audit() {
 
   const handleComplete = () => {
     completeAudit();
+    window.localStorage.setItem(STEP_KEY, '0');
     navigate('/dashboard');
   };
 
