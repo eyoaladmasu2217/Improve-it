@@ -44,7 +44,7 @@ function HeroVisual() {
                 Strong base. A few high-leverage blind spots are holding you back.
               </p>
             </div>
-            <div className="hidden sm:block min-w-[170px] pt-2">
+            <div className="min-w-[140px] sm:min-w-[170px] pt-2">
               {[
                 { label: 'Profile', value: 54, color: '#D9A89A' },
                 { label: 'Appearance', value: 71, color: '#6F8A7A' },
