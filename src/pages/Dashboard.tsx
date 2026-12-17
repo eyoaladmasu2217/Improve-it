@@ -318,6 +318,13 @@ export function Dashboard() {
               ))}
             </div>
 
+            {data.lifestyle.biggestBlocker.trim() && (
+              <div className="p-5 rounded-[14px] border border-[#E8E3DC] bg-[#FCFAF7] mb-4">
+                <p className="text-[13px] font-medium text-[#1C1917] mb-1">What you said is holding you back</p>
+                <p className="text-[14px] leading-7 text-[#5C5856]">"{data.lifestyle.biggestBlocker.trim()}"</p>
+              </div>
+            )}
+
             <div className="p-5 rounded-[14px] border border-[#DCE6E0] bg-[#F3F7F4]">
               <p className="text-[14px] font-medium text-[#1C1917] mb-2">The rule of thumb</p>
               <p className="text-[14px] leading-7 text-[#5C5856]">
